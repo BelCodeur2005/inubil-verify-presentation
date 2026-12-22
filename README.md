@@ -28,8 +28,8 @@ La blockchain ne reçoit que l'empreinte SHA-256 du PDF, l'identifiant de l'univ
 
 ## Fonctionnalités
 
-- **Émission** : génération du PDF avec QR code, inscription sur la blockchain, envoi par e-mail à l'étudiant
-- **Vérification publique** par QR code ou numéro unique, sans créer de compte
+- **Émission** : ajout du PDF du diplôme par l'établissement, inscription de son empreinte sur la blockchain, création d'un QR code de vérification (à part, sans modifier le PDF), e-mail à l'étudiant
+- **Vérification publique** en déposant le PDF, par QR code ou par numéro unique, sans créer de compte
 - **Révocation**, avec un registre public des diplômes révoqués
 - **Espace étudiant** (web et mobile) : consultation des diplômes, partage par lien avec un recruteur
 - **Gestion de l'établissement** : universités, départements, filières, mentions, étudiants, invitations
@@ -41,7 +41,7 @@ La blockchain ne reçoit que l'empreinte SHA-256 du PDF, l'identifiant de l'univ
 Le contrat et ses tests sont publiés dans [`contrat/`](contrat) :
 
 - [`InubilVerify.sol`](contrat/InubilVerify.sol) (Solidity 0.8, 137 lignes)
-- [`InubilVerify.test.ts`](contrat/InubilVerify.test.ts) (20 tests Hardhat)
+- [`InubilVerify.test.ts`](contrat/InubilVerify.test.ts) (22 tests Hardhat)
 
 Seul le backend, propriétaire du contrat, peut enregistrer ou révoquer un diplôme. La lecture est ouverte à tous et gratuite. Un même numéro ne peut pas être enregistré deux fois, et la propriété peut être transférée pour changer la clé du backend sans redéployer le contrat.
 
